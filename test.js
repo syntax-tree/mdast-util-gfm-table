@@ -1053,6 +1053,22 @@ test('gfmTableToMarkdown', async function (t) {
     }
   )
 
+  await t.test(
+    'should replace line endings with spaces in code in a table cell',
+    async function () {
+      assert.equal(
+        toMarkdown(
+          {
+            type: 'tableCell',
+            children: [{type: 'inlineCode', value: 'a\nb\r\nc\rd|e'}]
+          },
+          {extensions: [gfmTableToMarkdown()]}
+        ),
+        '`a b c d\\|e`\n'
+      )
+    }
+  )
+
   await t.test('should escape eols in a table cell', async function () {
     assert.equal(
       toMarkdown(
